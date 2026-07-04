@@ -61,3 +61,11 @@ if ($request_method === 'POST') {
     ]);
     exit();
 }   
+// Fallback for unsupported HTTP methods
+http_response_code(405); // Method Not Allowed
+echo json_encode([
+    "success" => false,
+    "message" => "Error: Only GET and POST methods are allowed!"
+]);
+
+?>
