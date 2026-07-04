@@ -25,4 +25,39 @@ if ($request_method === 'GET') {
     exit();
 }
 
-?>
+// Handle POST request: Add a new user to the mock database
+if ($request_method === 'POST') {
+    // Get the raw POST data and decode it from JSON
+    $input_data = json_decode(file_get_contents("php://input"), true);
+    $name = isset($input_data['name']) ? trim($input_data['name']) : null;
+    $email = isset($input_data['email']) ? trim($input_data['email']) : null;
+
+    // Validate input data
+    if (empty($name) || empty($email)) {
+        http_response_code(400); // Bad Request
+        echo json_encode([
+            "success" => false,
+            "message" => "Invalid input. 'name' and 'email' are required."
+        ]);
+        exit();
+    }
+
+    // Create a new user record
+    $new_user = [
+        "id" => count($users) + 1, // Simple ID generation
+        "name" => $name,
+        "email" => $email
+    ];
+
+    // Add the new user to the mock database
+    $users[] = $new_user;
+
+    // Respond with success message and the new user data
+    http_response_code(201); // Created
+    echo json_encode([
+        "success" => true,
+        "message" => "User successfully added to DecodeLab server!",
+        "data" => $new_user
+    ]);
+    exit();
+}   
