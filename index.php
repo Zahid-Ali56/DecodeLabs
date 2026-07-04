@@ -11,4 +11,18 @@ $users = [
     ["id" => 2, "name" => "Zahid Ali", "email" => "zahidjamali455@gmail.com"]
 ];
 
+// Determine the type of HTTP request incoming (GET, POST, etc.)
+$request_method = $_SERVER["REQUEST_METHOD"];
+
+// Handle GET request: Fetch and return all users
+if ($request_method === 'GET') {
+    http_response_code(200); // OK
+    echo json_encode([
+        "success" => true,
+        "message" => "Users successfully retrieved from DecodeLab server!",
+        "data" => $users
+    ]);
+    exit();
+}
+
 ?>
